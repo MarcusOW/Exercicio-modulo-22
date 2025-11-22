@@ -1,0 +1,34 @@
+@use 'colors' as *;
+
+@font-face {
+    font-family: ARCADECLASSIC;
+    src: url(../assets/ARCADECLASSIC.TTF);
+    font-weight: 400;
+}
+
+@mixin text($fontSize: 24px) {
+    font-size: $fontSize;
+    line-height: $fontSize + 10px;
+    color: $textColor;
+
+    @media (max-width: 640px) {
+        font-size: 18px;
+    }
+}
+
+@mixin title($fontSize: 40px) {
+    @include text($fontSize);
+    font-family: ARCADECLASSIC;
+
+    @media (max-width: 640px) {
+        font-size: 35px;
+    }
+}
+
+.text {
+    @include text;
+}
+
+.title {
+    @include title;
+}
